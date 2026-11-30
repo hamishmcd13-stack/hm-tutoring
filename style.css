@@ -1,3 +1,568 @@
+
+/* GENERAL */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
 html {
-  background-color: indianred
+    scroll-behavior: smooth;
+}
+
+body {
+    height: 100vh;
+    overflow: hidden;
+    background: #f5f6f8;
+    color: #152238;
+    font-family: 'DM Sans', sans-serif;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+
+/* NAVIGATION */
+
+nav {
+    height: 85px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 8%;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: 'Manrope', sans-serif;
+    font-weight: 800;
+    letter-spacing: 1px;
+    font-size: 16px;
+}
+
+.logo-icon {
+    width: 38px;
+    height: 38px;
+    background: #152238;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 10px;
+    font-size: 20px;
+}
+
+.logo-light {
+    font-weight: 500;
+    color: #8993a3;
+}
+
+.nav-links {
+    display: flex;
+    gap: 35px;
+}
+
+.nav-links a {
+    font-size: 14px;
+    color: #657084;
+    transition: 0.2s;
+}
+
+.nav-links a:hover {
+    color: #152238;
+}
+
+.nav-button {
+    padding: 12px 20px;
+    background: #152238;
+    color: white;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.nav-button:hover {
+    background: #263b59;
+}
+
+
+/* HERO */
+
+main {
+    padding: 0 8%;
+}
+
+.hero {
+    height: 52vh;
+    min-height: 390px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.hero-left {
+    padding: 20px 0;
+}
+
+.tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    background: #e8eee9;
+    color: #456c54;
+    padding: 9px 14px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    margin-bottom: 25px;
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #6ca57c;
+}
+
+h1 {
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(40px, 4.2vw, 65px);
+    line-height: 1.08;
+    letter-spacing: -2px;
+    font-weight: 800;
+}
+
+h1 span {
+    color: #638b72;
+}
+
+.hero-description {
+    max-width: 460px;
+    color: #687487;
+    line-height: 1.8;
+    font-size: 15px;
+    margin-top: 22px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 14px;
+    margin-top: 30px;
+}
+
+.primary-button,
+.secondary-button {
+    padding: 14px 22px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.primary-button {
+    background: #152238;
+    color: white;
+}
+
+.primary-button:hover {
+    background: #263b59;
+}
+
+.secondary-button {
+    border: 1px solid #d8dce3;
+    color: #152238;
+}
+
+.secondary-button:hover {
+    background: #e9ebef;
+}
+
+.hero-bottom {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-top: 35px;
+}
+
+.avatars {
+    display: flex;
+}
+
+.avatars span {
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: -8px;
+    border: 2px solid #f5f6f8;
+    border-radius: 50%;
+    background: #d9e4dd;
+    color: #355342;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.avatars span:first-child {
+    margin-left: 0;
+}
+
+.avatars span:nth-child(2) {
+    background: #e6dcd0;
+    color: #725b42;
+}
+
+.avatars span:nth-child(3) {
+    background: #d5dbe8;
+    color: #44536d;
+}
+
+.avatars span:nth-child(4) {
+    background: #e9d6d6;
+    color: #805151;
+}
+
+.hero-bottom-text strong {
+    font-size: 13px;
+}
+
+.hero-bottom-text p {
+    font-size: 12px;
+    color: #8993a3;
+    margin-top: 3px;
+}
+
+
+/* HERO IMAGE */
+
+.hero-right {
+    position: relative;
+    height: 390px;
+}
+
+.hero-image {
+    width: 100%;
+    height: 100%;
+    border-radius: 18px;
+    background:
+        linear-gradient(
+            180deg,
+            transparent 30%,
+            rgba(15, 26, 40, 0.8) 100%
+        ),
+        url("https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1200&q=85")
+        center/cover;
+    position: relative;
+    overflow: hidden;
+}
+
+.image-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(27, 45, 64, 0.08);
+}
+
+.image-card {
+    position: absolute;
+    bottom: 30px;
+    left: 30px;
+    color: white;
+}
+
+.image-card-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    opacity: 0.8;
+}
+
+.image-card h3 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 28px;
+    margin-top: 12px;
+    line-height: 1.3;
+}
+
+.floating-card {
+    position: absolute;
+    top: 30px;
+    right: -25px;
+    background: white;
+    padding: 18px 22px;
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(20, 35, 55, 0.1);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.floating-icon {
+    background: #e8eee9;
+    color: #638b72;
+    height: 40px;
+    width: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+}
+
+.floating-card strong {
+    font-size: 13px;
+}
+
+.floating-card p {
+    font-size: 12px;
+    color: #8993a3;
+    margin-top: 4px;
+}
+
+
+/* BOTTOM SECTION */
+
+.bottom-section {
+    height: calc(100vh - 85px - 52vh);
+    min-height: 250px;
+    display: grid;
+    grid-template-columns: 1.1fr 1.3fr 1.3fr 1.2fr;
+    gap: 35px;
+    border-top: 1px solid #e1e4e9;
+    padding-top: 30px;
+}
+
+.section-label {
+    color: #638b72;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.about h2,
+.contact h2 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 24px;
+    letter-spacing: -0.8px;
+    line-height: 1.3;
+    margin-top: 15px;
+}
+
+.about p,
+.contact-content p {
+    font-size: 12px;
+    color: #687487;
+    line-height: 1.8;
+    margin-top: 12px;
+    max-width: 220px;
+}
+
+
+/* STATS */
+
+.stats {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    padding-top: 10px;
+}
+
+.stat h3 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 30px;
+    font-weight: 800;
+}
+
+.stat h3 span {
+    color: #638b72;
+}
+
+.stat p {
+    font-size: 12px;
+    color: #687487;
+    margin-top: 5px;
+}
+
+
+/* PRICING */
+
+.pricing {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.plan {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border: 1px solid #e1e4e9;
+    padding: 15px;
+    border-radius: 12px;
+    transition: 0.2s;
+}
+
+.plan:hover {
+    border-color: #638b72;
+    background: #f0f3f1;
+}
+
+.plan h3 {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.plan p {
+    font-size: 11px;
+    color: #8993a3;
+    margin-top: 5px;
+}
+
+.price {
+    display: flex;
+    align-items: baseline;
+    gap: 3px;
+}
+
+.price strong {
+    font-size: 22px;
+    font-family: 'Manrope', sans-serif;
+}
+
+.price span {
+    font-size: 11px;
+    color: #8993a3;
+}
+
+
+/* CONTACT */
+
+.contact {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.contact-button {
+    display: inline-block;
+    width: fit-content;
+    padding: 14px 20px;
+    background: #638b72;
+    color: white;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.contact-button:hover {
+    background: #4c715a;
+}
+
+.contact-footer {
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: #8993a3;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 1000px) {
+    body {
+        overflow: auto;
+        height: auto;
+    }
+
+    nav {
+        padding: 0 5%;
+    }
+
+    main {
+        padding: 0 5%;
+    }
+
+    .hero {
+        height: auto;
+        min-height: 0;
+        padding: 40px 0;
+        gap: 30px;
+    }
+
+    .hero-right {
+        height: 350px;
+    }
+
+    .bottom-section {
+        height: auto;
+        grid-template-columns: 1fr 1fr;
+        padding: 30px 0;
+        row-gap: 35px;
+    }
+
+    .stats {
+        gap: 15px;
+    }
+
+    .contact {
+        min-height: 220px;
+    }
+}
+
+@media (max-width: 650px) {
+    nav {
+        height: 70px;
+    }
+
+    .logo {
+        font-size: 13px;
+    }
+
+    .nav-links {
+        display: none;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+    }
+
+    h1 {
+        font-size: 48px;
+    }
+
+    .hero-right {
+        height: 300px;
+    }
+
+    .floating-card {
+        right: -5px;
+    }
+
+    .bottom-section {
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+    }
+
+    .stats {
+        padding-left: 10px;
+    }
+
+    .about h2,
+    .contact h2 {
+        font-size: 21px;
+    }
+
+    .plan {
+        padding: 12px;
+    }
+
+    .price strong {
+        font-size: 18px;
+    }
 }
