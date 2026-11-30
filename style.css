@@ -473,6 +473,9 @@ h1 span {
 }
 
 .contact-footer {
+    border-top: 1px solid #e1e4e9;
+    padding-top: 20px;
+    text-align: center;
     font-size: 10px;
     letter-spacing: 1px;
     color: #8993a3;
