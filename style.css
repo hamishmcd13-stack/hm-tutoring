@@ -197,8 +197,8 @@ h1 span {
 }
 
 .avatars span {
-    width: 34px;
-    height: 34px;
+    width: 45px;
+    height: 45px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -207,8 +207,12 @@ h1 span {
     border-radius: 50%;
     background: #d9e4dd;
     color: #355342;
-    font-size: 12px;
+    font-size: 10px;
     font-weight: 700;
+}
+
+.avatars span:first-child {
+    margin-left: 0;
 }
 
 .avatars span:first-child {
@@ -332,10 +336,14 @@ h1 span {
     height: calc(100vh - 85px - 52vh);
     min-height: 250px;
     display: grid;
-    grid-template-columns: 1.1fr 1.3fr 1.3fr 1.2fr;
-    gap: 35px;
+    grid-template-columns: 1.1fr 0.8fr 1.3fr 1.2fr;
+    gap: 25px;
     border-top: 1px solid #e1e4e9;
     padding-top: 30px;
+}
+
+.bottom-section > * {
+    min-width: 0;
 }
 
 .section-label {
